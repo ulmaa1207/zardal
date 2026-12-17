@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Миний зардал</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--ink:#16202a;--mut:#6b7885;--pri:#0f766e;--exp:#dc2626;--inc:#16a34a;--line:#e3e8ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:84px}
+header{background:var(--pri);color:#fff;padding:14px 16px calc(10px);position:sticky;top:0;z-index:5}
+.month{display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:600}
+.month button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;width:40px;height:36px;font-size:20px}
+main{padding:12px;max-width:640px;margin:auto}
+.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.sum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
+.sum small{color:var(--mut);display:block}
+.sum b{font-size:16px}
+.exp{color:var(--exp)}.inc{color:var(--inc)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:12px 4px;font-size:13px;color:var(--mut)}
+nav button.on{color:var(--pri);font-weight:700}
+nav button span{display:block;font-size:20px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:15px}
+.seg button.on.e{background:var(--exp);color:#fff;border-color:var(--exp)}
+.seg button.on.i{background:var(--inc);color:#fff;border-color:var(--inc)}
+.btn{width:100%;padding:13px;border:0;border-radius:12px;background:var(--pri);color:#fff;font-size:16px;font-weight:600;margin-top:12px}
+.btn.alt{background:#e6f2f1;color:var(--pri)}
+.btn.gray{background:#eef1f4;color:var(--ink)}
+.row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row small{color:var(--mut);display:block}
+.bar{height:8px;background:#eef1f4;border-radius:6px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--pri)}
+.chart{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:8px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mut)}
+.chart .pair{display:flex;gap:2px;align-items:flex-end;width:100%;justify-content:center;flex:1}
+.chart .pair i{width:45%;display:block;border-radius:4px 4px 0 0;min-height:2px}
+h3{margin:0 0 8px;font-size:16px}
+.hide{display:none}
+#ocrStat{font-size:13px;color:var(--mut);margin-top:8px;white-space:pre-wrap}
+.up{color:var(--exp)}.down{color:var(--inc)}
+</style>
+</head>
+<body>
+<header>
+  <div class="month"><button onclick="shift(-1)">‹</button><span id="mLabel"></span><button onclick="shift(1)">›</button></div>
+</header>
+<main>
+  <div class="card sum">
+    <div><small>Орлого</small><b class="inc" id="sInc">0</b></div>
+    <div><small>Зарлага</small><b class="exp" id="sExp">0</b></div>
+    <div><small>Үлдэгдэл</small><b id="sBal">0</b></div>
+  </div>
+
+  <!-- НҮҮР -->
+  <section id="tab-home">
+    <div class="card">
+      <h3 id="formTitle">Шинэ гүйлгээ</h3>
+      <div class="seg" id="typeSeg">
+        <button class="e on" data-t="exp">Зарлага</button>
+        <button class="i" data-t="inc">Орлого</button>
+      </div>
+      <button class="btn alt" onclick="document.getElementById('file').click()">📷 Баримт зураг авах / сонгох</button>
+      <input type="file" id="file" accept="image/*" capture="environment" class="hide">
+      <div id="ocrStat"></div>
+      <label>Дүн (₮)</label><input id="amount" type="number" inputmode="decimal" placeholder="0">
+      <label>Төрөл</label><select id="cat"></select>
+      <label>Огноо</label><input id="date" type="date">
+      <label>Тайлбар</label><input id="note" type="text" placeholder="Жишээ: Номин, кофе…">
+      <button class="btn" id="saveBtn" onclick="save()">Хадгалах</button>
+      <button class="btn gray hide" id="cancelBtn" onclick="resetForm()">Болих</button>
+    </div>
+    <div class="card"><h3>Энэ сарын гүйлгээнүүд</h3><div id="list"></div></div>
+  </section>
+
+  <!-- ТАЙЛАН -->
+  <section id="tab-report" class="hide">
+    <div class="card"><h3>Төрлөөр (зарлага)</h3><div id="catRep"></div></div>
+    <div class="card"><h3>Өмнөх сартай харьцуулах</h3><div id="cmp"></div></div>
+    <div class="card"><h3>Сүүлийн 6 сар</h3><div class="chart" id="chart"></div>
+      <small style="color:var(--mut)"><b style="color:var(--inc)">■</b> орлого &nbsp; <b style="color:var(--exp)">■</b> зарлага</small></div>
+  </section>
+
+  <!-- ТОХИРГОО -->
+  <section id="tab-set" class="hide">
+    <div class="card">
+      <h3>Төрөл нэмэх</h3>
+      <button class="btn alt" onclick="addCat('exp')">+ Зарлагын төрөл</button>
+      <button class="btn alt" onclick="addCat('inc')">+ Орлогын төрөл</button>
+    </div>
+    <div class="card">
+      <h3>Нөөцлөлт</h3>
+      <p style="color:var(--mut);font-size:14px;margin:0">Өгөгдөл зөвхөн энэ утсан дээр хадгалагдана. Утсаа сольж/браузер цэвэрлэхийн өмнө нөөцлөөрэй.</p>
+      <button class="btn" onclick="exportJSON()">Нөөцөлж татах (JSON)</button>
+      <button class="btn alt" onclick="document.getElementById('imp').click()">Нөөцөөс сэргээх</button>
+      <input type="file" id="imp" accept=".json" class="hide">
+      <button class="btn gray" onclick="exportCSV()">Excel-д зориулж татах (CSV)</button>
+    </div>
+  </section>
+</main>
+<nav>
+  <button class="on" data-tab="home"><span>➕</span>Гүйлгээ</button>
+  <button data-tab="report"><span>📊</span>Тайлан</button>
+  <button data-tab="set"><span>⚙️</span>Тохиргоо</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('en-US').replace(/,/g,"'");
+const KEY='budget_v1';
+const defaults={cats:{exp:['Хоол','Тээвэр','Дэлгүүр','Гэр/Түрээс','Эрүүл мэнд','Зугаа цэнгэл','Сургалт','Бусад'],inc:['Цалин','Нэмэлт орлого','Бусад']},tx:[]};
+let db=JSON.parse(localStorage.getItem(KEY)||'null')||defaults;
+const persist=()=>localStorage.setItem(KEY,JSON.stringify(db));
+let cur=new Date();cur.setDate(1);
+let type='exp',editId=null;
+
+const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const monthTx=(key)=>db.tx.filter(t=>t.date.startsWith(key));
+const sum=(arr,ty)=>arr.filter(t=>t.type===ty).reduce((a,t)=>a+t.amount,0);
+
+function shift(n){cur.setMonth(cur.getMonth()+n);render()}
+
+function fillCats(){
+  $('cat').innerHTML=db.cats[type].map(c=>`<option>${c}</option>`).join('');
+}
+document.querySelectorAll('#typeSeg button').forEach(b=>b.onclick=()=>{
+  type=b.dataset.t;
+  document.querySelectorAll('#typeSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  fillCats();
+});
+function setType(t){document.querySelector(`#typeSeg button[data-t=${t}]`).click()}
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  ['home','report','set'].forEach(t=>$('tab-'+t).classList.toggle('hide',t!==b.dataset.tab));
+  render();
+});
+
+function save(){
+  const amount=parseFloat($('amount').value);
+  if(!amount||amount<=0){alert('Дүнгээ оруулна уу');return}
+  const rec={type,amount,cat:$('cat').value,date:$('date').value||today(),note:$('note').value.trim()};
+  if(editId){const i=db.tx.findIndex(t=>t.id===editId);db.tx[i]={...db.tx[i],...rec}}
+  else db.tx.push({id:Date.now(),...rec});
+  persist();
+  const d=new Date(rec.date);cur=new Date(d.getFullYear(),d.getMonth(),1);
+  resetForm();render();
+}
+function resetForm(){
+  editId=null;$('amount').value='';$('note').value='';$('date').value=today();$('ocrStat').textContent='';
+  $('formTitle').textContent='Шинэ гүйлгээ';$('saveBtn').textContent='Хадгалах';$('cancelBtn').classList.add('hide');
+}
+function edit(id){
+  const t=db.tx.find(x=>x.id===id);editId=id;
+  setType(t.type);$('amount').value=t.amount;$('cat').value=t.cat;$('date').value=t.date;$('note').value=t.note;
+  $('formTitle').textContent='Засах';$('saveBtn').textContent='Шинэчлэх';$('cancelBtn').classList.remove('hide');
+  document.querySelector('nav button[data-tab=home]').click();window.scrollTo({top:0,behavior:'smooth'});
+}
+function del(id){if(confirm('Устгах уу?')){db.tx=db.tx.filter(t=>t.id!==id);persist();resetForm();render()}}
+function addCat(ty){const n=prompt('Шинэ төрлийн нэр:');if(n&&n.trim()){db.cats[ty].push(n.trim());persist();fillCats();alert('Нэмэгдлээ')}}
+
+function render(){
+  const key=ym(cur);
+  $('mLabel').textContent=cur.getFullYear()+' оны '+(cur.getMonth()+1)+'-р сар';
+  const tx=monthTx(key);
+  const inc=sum(tx,'inc'),exp=sum(tx,'exp');
+  $('sInc').textContent=fmt(inc);$('sExp').textContent=fmt(exp);
+  $('sBal').textContent=fmt(inc-exp);$('sBal').className=inc-exp>=0?'inc':'exp';
+  $('list').innerHTML=tx.sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(t=>`
+    <div class="row"><div onclick="edit(${t.id})" style="flex:1"><b>${t.cat}</b><small>${t.date.slice(5)} · ${t.note||''}</small></div>
+    <div class="${t.type}" style="text-align:right"><b>${t.type==='exp'?'-':'+'}${fmt(t.amount)}</b>
+    <small><a href="#" onclick="del(${t.id});return false" style="color:var(--mut)">устгах</a></small></div></div>`).join('')||'<small style="color:var(--mut)">Гүйлгээ алга</small>';
+  report(tx,key);
+}
+
+function byCat(tx){const m={};tx.filter(t=>t.type==='exp').forEach(t=>m[t.cat]=(m[t.cat]||0)+t.amount);return m}
+function report(tx,key){
+  const m=byCat(tx),tot=Object.values(m).reduce((a,b)=>a+b,0);
+  $('catRep').innerHTML=Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`
+    <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><span>${c}</span><b>${fmt(v)} <small style="color:var(--mut)">${Math.round(v/tot*100)}%</small></b></div>
+    <div class="bar"><i style="width:${v/tot*100}%"></i></div></div>`).join('')||'<small style="color:var(--mut)">Зарлага алга</small>';
+
+  const pd=new Date(cur);pd.setMonth(pd.getMonth()-1);
+  const ptx=monthTx(ym(pd)),pm=byCat(ptx);
+  const cats=[...new Set([...Object.keys(m),...Object.keys(pm)])];
+  const line=(name,a,b,good)=>{const d=a-b;const p=b?Math.round(d/b*100)+'%':'—';
+    const cls=d===0?'':(d>0?(good?'down':'up'):(good?'up':'down'));
+    return `<div class="row"><div>${name}<small>өмнө: ${fmt(b)}</small></div><div style="text-align:right"><b>${fmt(a)}</b><small class="${cls}">${d>0?'▲':d<0?'▼':''} ${fmt(Math.abs(d))} (${p})</small></div></div>`};
+  $('cmp').innerHTML=line('Нийт зарлага',sum(tx,'exp'),sum(ptx,'exp'),false)+line('Нийт орлого',sum(tx,'inc'),sum(ptx,'inc'),true)+
+    cats.map(c=>line(c,m[c]||0,pm[c]||0,false)).join('');
+
+  const mons=[];for(let i=5;i>=0;i--){const d=new Date(cur);d.setMonth(d.getMonth()-i);mons.push(d)}
+  const data=mons.map(d=>{const t=monthTx(ym(d));return{l:(d.getMonth()+1)+'с',i:sum(t,'inc'),e:sum(t,'exp')}});
+  const mx=Math.max(1,...data.flatMap(x=>[x.i,x.e]));
+  $('chart').innerHTML=data.map(x=>`<div><div class="pair"><i style="height:${x.i/mx*100}%;background:var(--inc)"></i><i style="height:${x.e/mx*100}%;background:var(--exp)"></i></div>${x.l}</div>`).join('');
+}
+
+/* ---------- Баримт OCR ---------- */
+const kw={ 'Хоол':/хүнс|ресторан|кофе|кафе|хоол|гуанз|пицца|burger|coffee|cafe|кфс|kfc/i,
+ 'Тээвэр':/бензин|шатахуун|шатахуу|petrovis|шунхлай|mobil|автобус|такси|тээвэр/i,
+ 'Дэлгүүр':/номин|нст|сити|хүнсний дэлгүүр|супермаркет|mart|market|emart|шоп/i,
+ 'Эрүүл мэнд':/эмийн|эм хими|pharm|эмнэлэг|аптек/i};
+function parseNum(s){
+  s=s.replace(/[\s']/g,'');
+  if(/,\d{2}$/.test(s)&&!/\./.test(s))s=s.replace(',','.');
+  s=s.replace(/,/g,'');
+  const v=parseFloat(s);return isNaN(v)?0:v;
+}
+function parseReceipt(text){
+  const lines=text.split('\n').map(l=>l.trim()).filter(Boolean);
+  const numRe=/\d[\d\s,.']*\d|\d/g;
+  let best=0;
+  const totalRe=/нийт|дүн|төлөх|төлсөн|total|sum|amount|ипт|ебаримт/i;
+  for(const l of lines){
+    if(totalRe.test(l)){(l.match(numRe)||[]).forEach(n=>{const v=parseNum(n);if(v>best&&v<1e8)best=v})}
+  }
+  if(!best){ // нийт гэсэн мөр олдохгүй бол хамгийн их дүн
+    for(const l of lines)(l.match(numRe)||[]).forEach(n=>{
+      const v=parseNum(n);if(v>best&&v<1e7&&!/^\d{8,}$/.test(n.replace(/\D/g,'')))best=v});
+  }
+  let date='';
+  const m=text.match(/(20\d{2})[-./](\d{1,2})[-./](\d{1,2})/);
+  if(m)date=`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+  const note=(lines.find(l=>/[A-Za-zА-Яа-яӨөҮү]{3,}/.test(l))||'').slice(0,40);
+  let cat='';for(const [c,re] of Object.entries(kw))if(re.test(text)){cat=c;break}
+  return{amount:best,date,note,cat};
+}
+function loadScript(src){return new Promise((res,rej)=>{if(window.Tesseract)return res();
+  const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Tesseract татаж чадсангүй (интернэт шалгана уу)'));document.head.appendChild(s)})}
+async function shrink(file){
+  const img=await createImageBitmap(file);const sc=Math.min(1,1800/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=img.width*sc;c.height=img.height*sc;
+  const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.4)';x.drawImage(img,0,0,c.width,c.height);return c;
+}
+$('file').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  const st=$('ocrStat');st.textContent='Уншиж байна… (эхний удаа хэл татахад хэдэн секунд хэрэгтэй)';
+  try{
+    await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+    const canvas=await shrink(f);
+    const r=await Tesseract.recognize(canvas,'eng+mon',{logger:m=>{if(m.status==='recognizing text')st.textContent='Уншиж байна… '+Math.round(m.progress*100)+'%'}});
+    const p=parseReceipt(r.data.text);
+    if(p.amount)$('amount').value=p.amount;
+    if(p.date)$('date').value=p.date;
+    if(p.note)$('note').value=p.note;
+    if(p.cat&&db.cats.exp.includes(p.cat)){setType('exp');$('cat').value=p.cat}
+    st.textContent=(p.amount?`Танигдсан дүн: ${fmt(p.amount)}₮. `:'Дүн танигдсангүй, гараар оруулна уу. ')+'Заавал шалгаад хадгална уу.\n\n— уншсан текст —\n'+r.data.text.slice(0,400);
+  }catch(err){st.textContent='Алдаа: '+err.message}
+  e.target.value='';
+};
+
+/* ---------- Нөөцлөлт ---------- */
+function dl(name,text,mime){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime}));a.download=name;a.click()}
+function exportJSON(){dl('zardal-'+today()+'.json',JSON.stringify(db),'application/json')}
+function exportCSV(){
+  const rows=[['Огноо','Төрөл','Ангилал','Дүн','Тайлбар'],...db.tx.sort((a,b)=>a.date.localeCompare(b.date)).map(t=>[t.date,t.type==='exp'?'Зарлага':'Орлого',t.cat,t.amount,'"'+t.note.replace(/"/g,'""')+'"'])];
+  dl('zardal-'+today()+'.csv','﻿'+rows.map(r=>r.join(',')).join('\n'),'text/csv');
+}
+$('imp').onchange=async e=>{
+  try{const d=JSON.parse(await e.target.files[0].text());if(!d.tx||!d.cats)throw 0;
+    if(confirm('Одоогийн өгөгдлийг сольж сэргээх үү?')){db=d;persist();fillCats();render()}}
+  catch{alert('Файл буруу байна')}
+};
+
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+$('date').value=today();fillCats();render();
+</script>
+</body>
+</html>
