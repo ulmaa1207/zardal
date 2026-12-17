@@ -9,108 +9,154 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <title>Миний зардал</title>
 <style>
-:root{--bg:#f4f6f8;--card:#fff;--ink:#16202a;--mut:#6b7885;--pri:#0f766e;--exp:#dc2626;--inc:#16a34a;--line:#e3e8ee}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:84px}
-header{background:var(--pri);color:#fff;padding:14px 16px calc(10px);position:sticky;top:0;z-index:5}
-.month{display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:600}
-.month button{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;width:40px;height:36px;font-size:20px}
+:root{--bg:#f2f5f7;--card:#fff;--ink:#16202a;--mut:#6b7885;--pri:#0f766e;--pri2:#14b8a6;--exp:#dc2626;--inc:#16a34a;--line:#e6ebf0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:40px}
+header{background:var(--pri);color:#fff;position:sticky;top:0;z-index:5;padding:calc(env(safe-area-inset-top) + 8px) 12px 10px}
+.top{display:flex;align-items:center;gap:10px}
+.top h1{margin:0;font-size:19px;font-weight:700;flex:1}
+.ib{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:12px;width:42px;height:40px;font-size:22px;line-height:1}
+.mrow{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-weight:600}
+.mrow .ib{width:38px;height:32px;font-size:20px}
 main{padding:12px;max-width:640px;margin:auto}
-.card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
-.sum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center}
-.sum small{color:var(--mut);display:block}
-.sum b{font-size:16px}
+.card{background:var(--card);border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 3px rgba(16,24,40,.06)}
+.card h3{margin:0 0 10px;font-size:15px;color:var(--mut);font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.card h3 a{font-size:13px;color:var(--pri);font-weight:600;text-decoration:none}
 .exp{color:var(--exp)}.inc{color:var(--inc)}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;border:0;background:none;padding:12px 4px;font-size:13px;color:var(--mut)}
-nav button.on{color:var(--pri);font-weight:700}
-nav button span{display:block;font-size:20px}
-label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
-input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font-size:16px;background:#fff}
-.seg{display:flex;gap:6px}
-.seg button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:15px}
-.seg button.on.e{background:var(--exp);color:#fff;border-color:var(--exp)}
-.seg button.on.i{background:var(--inc);color:#fff;border-color:var(--inc)}
-.btn{width:100%;padding:13px;border:0;border-radius:12px;background:var(--pri);color:#fff;font-size:16px;font-weight:600;margin-top:12px}
-.btn.alt{background:#e6f2f1;color:var(--pri)}
-.btn.gray{background:#eef1f4;color:var(--ink)}
-.row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.hero{background:linear-gradient(135deg,#0f766e,#0e9f8e);color:#fff;border-radius:20px;padding:18px;margin-bottom:12px;box-shadow:0 6px 16px rgba(15,118,110,.28)}
+.hero small{opacity:.85}
+.hero .bal{font-size:34px;font-weight:800;margin:2px 0 12px;letter-spacing:-.5px}
+.hero .two{display:flex;gap:10px}
+.hero .two div{flex:1;background:rgba(255,255,255,.16);border-radius:12px;padding:10px}
+.hero .two b{display:block;font-size:17px}
+.chip{display:inline-block;margin-top:12px;background:rgba(255,255,255,.2);border-radius:20px;padding:4px 12px;font-size:13px}
+.quick{display:flex;gap:10px;margin-bottom:12px}
+.quick button{flex:1;border:0;border-radius:14px;padding:14px 6px;font-size:15px;font-weight:700;color:#fff}
+.quick .q1{background:var(--exp)}.quick .q2{background:var(--inc)}
+.donutw{display:flex;align-items:center;gap:16px}
+.donut{width:120px;height:120px;border-radius:50%;flex:none;position:relative}
+.donut::after{content:"";position:absolute;inset:24px;background:#fff;border-radius:50%}
+.donut span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1;font-size:11px;color:var(--mut)}
+.donut span b{font-size:14px;color:var(--ink)}
+.leg{flex:1;font-size:14px}
+.leg div{display:flex;align-items:center;gap:6px;margin:3px 0}
+.leg i{width:10px;height:10px;border-radius:3px;flex:none}
+.leg em{margin-left:auto;font-style:normal;color:var(--mut);font-size:13px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
 .row:last-child{border:0}
-.row small{color:var(--mut);display:block}
+.row .ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
+.row .mid{flex:1;min-width:0}.row .mid small{display:block;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .x{background:none;border:0;color:#b4bcc5;font-size:18px;padding:6px}
 .bar{height:8px;background:#eef1f4;border-radius:6px;overflow:hidden;margin-top:4px}
 .bar i{display:block;height:100%;background:var(--pri)}
 .chart{display:flex;align-items:flex-end;gap:8px;height:130px;margin-top:8px}
-.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mut)}
+.chart>div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--mut)}
 .chart .pair{display:flex;gap:2px;align-items:flex-end;width:100%;justify-content:center;flex:1}
 .chart .pair i{width:45%;display:block;border-radius:4px 4px 0 0;min-height:2px}
-h3{margin:0 0 8px;font-size:16px}
-.hide{display:none}
+label{display:block;font-size:13px;color:var(--mut);margin:12px 0 4px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:16px;background:#fff;color:var(--ink)}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:15px;color:var(--ink)}
+.seg button.on.e{background:var(--exp);color:#fff;border-color:var(--exp)}
+.seg button.on.i{background:var(--inc);color:#fff;border-color:var(--inc)}
+.btn{width:100%;padding:14px;border:0;border-radius:14px;background:var(--pri);color:#fff;font-size:16px;font-weight:700;margin-top:12px}
+.btn.alt{background:#e3f3f1;color:var(--pri)}.btn.gray{background:#eef1f4;color:var(--ink)}
 #ocrStat{font-size:13px;color:var(--mut);margin-top:8px;white-space:pre-wrap}
+.hide{display:none!important}
 .up{color:var(--exp)}.down{color:var(--inc)}
+.empty{color:var(--mut);font-size:14px;padding:6px 0}
+/* цэс */
+#ov{position:fixed;inset:0;background:rgba(10,20,30,.45);z-index:20;opacity:0;pointer-events:none;transition:.2s}
+#ov.on{opacity:1;pointer-events:auto}
+#menu{position:fixed;top:0;left:0;bottom:0;width:78%;max-width:300px;background:#fff;z-index:21;transform:translateX(-102%);transition:transform .22s;padding:calc(env(safe-area-inset-top) + 16px) 12px 16px;box-shadow:4px 0 24px rgba(0,0,0,.2);display:flex;flex-direction:column}
+#menu.on{transform:none}
+#menu .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 16px;font-weight:800;font-size:18px;color:var(--pri)}
+#menu .brand span{width:38px;height:38px;border-radius:12px;background:var(--pri);color:#fff;display:flex;align-items:center;justify-content:center}
+#menu button{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;padding:14px 12px;border-radius:12px;font-size:16px;text-align:left;color:var(--ink)}
+#menu button b{width:26px;text-align:center;font-size:20px}
+#menu button.on{background:#e3f3f1;color:var(--pri);font-weight:700}
+#menu hr{border:0;border-top:1px solid var(--line);margin:8px 0;width:100%}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(80px);background:#16202a;color:#fff;padding:10px 18px;border-radius:24px;z-index:30;transition:.25s;font-size:14px}
+#toast.on{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
 <header>
-  <div class="month"><button onclick="shift(-1)">‹</button><span id="mLabel"></span><button onclick="shift(1)">›</button></div>
+  <div class="top"><button class="ib" onclick="menu(true)" aria-label="Цэс">☰</button><h1 id="title">Нүүр</h1></div>
+  <div class="mrow" id="mrow"><button class="ib" onclick="shift(-1)">‹</button><span id="mLabel"></span><button class="ib" onclick="shift(1)">›</button></div>
 </header>
-<main>
-  <div class="card sum">
-    <div><small>Орлого</small><b class="inc" id="sInc">0</b></div>
-    <div><small>Зарлага</small><b class="exp" id="sExp">0</b></div>
-    <div><small>Үлдэгдэл</small><b id="sBal">0</b></div>
-  </div>
 
-  <!-- НҮҮР -->
-  <section id="tab-home">
+<div id="ov" onclick="menu(false)"></div>
+<aside id="menu">
+  <div class="brand"><span>₮</span>Миний зардал</div>
+  <button data-v="home"><b>🏠</b>Нүүр</button>
+  <button data-v="add" data-t="exp"><b>➖</b>Зарлага бүртгэх</button>
+  <button data-v="add" data-t="inc"><b>➕</b>Орлого бүртгэх</button>
+  <button data-v="hist"><b>🧾</b>Гүйлгээний түүх</button>
+  <button data-v="report"><b>📊</b>Тайлан</button>
+  <hr>
+  <button data-v="set"><b>⚙️</b>Тохиргоо</button>
+</aside>
+
+<main>
+  <!-- НҮҮР / DASHBOARD -->
+  <section id="v-home">
+    <div class="hero">
+      <small>Энэ сарын үлдэгдэл</small>
+      <div class="bal" id="hBal">0₮</div>
+      <div class="two"><div><small>↑ Орлого</small><b id="hInc">0</b></div><div><small>↓ Зарлага</small><b id="hExp">0</b></div></div>
+      <span class="chip" id="hChip"></span>
+    </div>
+    <div class="quick">
+      <button class="q1" onclick="openAdd('exp')">− Зарлага нэмэх</button>
+      <button class="q2" onclick="openAdd('inc')">+ Орлого нэмэх</button>
+    </div>
+    <div class="card"><h3>Зарлага төрлөөр</h3><div id="hDonut"></div></div>
+    <div class="card"><h3>Сүүлийн 6 сар</h3><div class="chart" id="hChart"></div>
+      <small style="color:var(--mut)"><b class="inc">■</b> орлого &nbsp; <b class="exp">■</b> зарлага</small></div>
+    <div class="card"><h3>Сүүлийн гүйлгээ <a href="#" onclick="go('hist');return false">Бүгд ›</a></h3><div id="hRecent"></div></div>
+  </section>
+
+  <!-- БҮРТГЭХ -->
+  <section id="v-add" class="hide">
     <div class="card">
-      <h3 id="formTitle">Шинэ гүйлгээ</h3>
-      <div class="seg" id="typeSeg">
-        <button class="e on" data-t="exp">Зарлага</button>
-        <button class="i" data-t="inc">Орлого</button>
-      </div>
-      <button class="btn alt" onclick="document.getElementById('file').click()">📷 Баримт зураг авах / сонгох</button>
-      <input type="file" id="file" accept="image/*" capture="environment" class="hide">
+      <div class="seg" id="typeSeg"><button class="e on" data-t="exp">Зарлага</button><button class="i" data-t="inc">Орлого</button></div>
+      <button class="btn alt" id="scanBtn" onclick="$('file').click()">📷 Баримт зураг авах / сонгох</button>
+      <input type="file" id="file" accept="image/*" class="hide">
       <div id="ocrStat"></div>
       <label>Дүн (₮)</label><input id="amount" type="number" inputmode="decimal" placeholder="0">
       <label>Төрөл</label><select id="cat"></select>
       <label>Огноо</label><input id="date" type="date">
       <label>Тайлбар</label><input id="note" type="text" placeholder="Жишээ: Номин, кофе…">
       <button class="btn" id="saveBtn" onclick="save()">Хадгалах</button>
-      <button class="btn gray hide" id="cancelBtn" onclick="resetForm()">Болих</button>
+      <button class="btn gray hide" id="cancelBtn" onclick="resetForm();go('hist')">Болих</button>
     </div>
-    <div class="card"><h3>Энэ сарын гүйлгээнүүд</h3><div id="list"></div></div>
   </section>
 
+  <!-- ТҮҮХ -->
+  <section id="v-hist" class="hide"><div class="card"><div id="hist"></div></div></section>
+
   <!-- ТАЙЛАН -->
-  <section id="tab-report" class="hide">
+  <section id="v-report" class="hide">
     <div class="card"><h3>Төрлөөр (зарлага)</h3><div id="catRep"></div></div>
     <div class="card"><h3>Өмнөх сартай харьцуулах</h3><div id="cmp"></div></div>
-    <div class="card"><h3>Сүүлийн 6 сар</h3><div class="chart" id="chart"></div>
-      <small style="color:var(--mut)"><b style="color:var(--inc)">■</b> орлого &nbsp; <b style="color:var(--exp)">■</b> зарлага</small></div>
+    <div class="card"><h3>Сүүлийн 6 сар</h3><div class="chart" id="chart"></div></div>
   </section>
 
   <!-- ТОХИРГОО -->
-  <section id="tab-set" class="hide">
-    <div class="card">
-      <h3>Төрөл нэмэх</h3>
-      <button class="btn alt" onclick="addCat('exp')">+ Зарлагын төрөл</button>
-      <button class="btn alt" onclick="addCat('inc')">+ Орлогын төрөл</button>
-    </div>
-    <div class="card">
-      <h3>Нөөцлөлт</h3>
-      <p style="color:var(--mut);font-size:14px;margin:0">Өгөгдөл зөвхөн энэ утсан дээр хадгалагдана. Утсаа сольж/браузер цэвэрлэхийн өмнө нөөцлөөрэй.</p>
+  <section id="v-set" class="hide">
+    <div class="card"><h3>Төрөл нэмэх</h3>
+      <button class="btn alt" style="margin-top:0" onclick="addCat('exp')">+ Зарлагын төрөл</button>
+      <button class="btn alt" onclick="addCat('inc')">+ Орлогын төрөл</button></div>
+    <div class="card"><h3>Нөөцлөлт</h3>
+      <p style="color:var(--mut);font-size:14px;margin:0">Өгөгдөл зөвхөн энэ утсан дээр хадгалагдана. Утсаа солих / браузер цэвэрлэхийн өмнө нөөцөлнө үү.</p>
       <button class="btn" onclick="exportJSON()">Нөөцөлж татах (JSON)</button>
-      <button class="btn alt" onclick="document.getElementById('imp').click()">Нөөцөөс сэргээх</button>
+      <button class="btn alt" onclick="$('imp').click()">Нөөцөөс сэргээх</button>
       <input type="file" id="imp" accept=".json" class="hide">
-      <button class="btn gray" onclick="exportCSV()">Excel-д зориулж татах (CSV)</button>
-    </div>
+      <button class="btn gray" onclick="exportCSV()">Excel-д зориулж татах (CSV)</button></div>
   </section>
 </main>
-<nav>
-  <button class="on" data-tab="home"><span>➕</span>Гүйлгээ</button>
-  <button data-tab="report"><span>📊</span>Тайлан</button>
-  <button data-tab="set"><span>⚙️</span>Тохиргоо</button>
-</nav>
+<div id="toast"></div>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -120,31 +166,44 @@ const defaults={cats:{exp:['Хоол','Тээвэр','Дэлгүүр','Гэр/Т
 let db=JSON.parse(localStorage.getItem(KEY)||'null')||defaults;
 const persist=()=>localStorage.setItem(KEY,JSON.stringify(db));
 let cur=new Date();cur.setDate(1);
-let type='exp',editId=null;
-
+let type='exp',editId=null,view='home';
+const COL=['#0f766e','#f59e0b','#3b82f6','#ec4899','#8b5cf6','#ef4444','#14b8a6','#94a3b8'];
+const ICON={'Хоол':'🍜','Тээвэр':'🚌','Дэлгүүр':'🛍️','Гэр/Түрээс':'🏠','Эрүүл мэнд':'💊','Зугаа цэнгэл':'🎬','Сургалт':'📚','Цалин':'💰','Нэмэлт орлого':'💵'};
+const ic=c=>ICON[c]||'🏷️';
 const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const monthTx=(key)=>db.tx.filter(t=>t.date.startsWith(key));
-const sum=(arr,ty)=>arr.filter(t=>t.type===ty).reduce((a,t)=>a+t.amount,0);
+const today=()=>{const d=new Date();return ym(d)+'-'+String(d.getDate()).padStart(2,'0')};
+const monthTx=k=>db.tx.filter(t=>t.date.startsWith(k));
+const sum=(a,ty)=>a.filter(t=>t.type===ty).reduce((s,t)=>s+t.amount,0);
+const byCat=tx=>{const m={};tx.filter(t=>t.type==='exp').forEach(t=>m[t.cat]=(m[t.cat]||0)+t.amount);return m};
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1800)}
 
+/* ---- цэс ---- */
+function menu(on){$('menu').classList.toggle('on',on);$('ov').classList.toggle('on',on)}
+const TITLES={home:'Нүүр',add:'Бүртгэх',hist:'Гүйлгээний түүх',report:'Тайлан',set:'Тохиргоо'};
+function go(v){
+  view=v;menu(false);
+  Object.keys(TITLES).forEach(k=>$('v-'+k).classList.toggle('hide',k!==v));
+  $('mrow').classList.toggle('hide',v==='add'||v==='set');
+  $('title').textContent=v==='add'?(editId?'Гүйлгээ засах':type==='exp'?'Зарлага бүртгэх':'Орлого бүртгэх'):TITLES[v];
+  document.querySelectorAll('#menu button').forEach(b=>b.classList.toggle('on',b.dataset.v===v&&(v!=='add'||b.dataset.t===type)));
+  render();window.scrollTo(0,0);
+}
+document.querySelectorAll('#menu button').forEach(b=>b.onclick=()=>{
+  if(b.dataset.v==='add')openAdd(b.dataset.t);else go(b.dataset.v);
+});
+function openAdd(t){resetForm();setType(t);go('add')}
 function shift(n){cur.setMonth(cur.getMonth()+n);render()}
 
-function fillCats(){
-  $('cat').innerHTML=db.cats[type].map(c=>`<option>${c}</option>`).join('');
-}
-document.querySelectorAll('#typeSeg button').forEach(b=>b.onclick=()=>{
-  type=b.dataset.t;
-  document.querySelectorAll('#typeSeg button').forEach(x=>x.classList.toggle('on',x===b));
+/* ---- форм ---- */
+function fillCats(){$('cat').innerHTML=db.cats[type].map(c=>`<option>${c}</option>`).join('')}
+function setType(t){
+  type=t;
+  document.querySelectorAll('#typeSeg button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
+  $('scanBtn').classList.toggle('hide',t!=='exp');
   fillCats();
-});
-function setType(t){document.querySelector(`#typeSeg button[data-t=${t}]`).click()}
-
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
-  ['home','report','set'].forEach(t=>$('tab-'+t).classList.toggle('hide',t!==b.dataset.tab));
-  render();
-});
-
+  if(view==='add')$('title').textContent=editId?'Гүйлгээ засах':t==='exp'?'Зарлага бүртгэх':'Орлого бүртгэх';
+}
+document.querySelectorAll('#typeSeg button').forEach(b=>b.onclick=()=>setType(b.dataset.t));
 function save(){
   const amount=parseFloat($('amount').value);
   if(!amount||amount<=0){alert('Дүнгээ оруулна уу');return}
@@ -153,55 +212,66 @@ function save(){
   else db.tx.push({id:Date.now(),...rec});
   persist();
   const d=new Date(rec.date);cur=new Date(d.getFullYear(),d.getMonth(),1);
-  resetForm();render();
+  resetForm();go('home');toast('Хадгаллаа ✓');
 }
 function resetForm(){
   editId=null;$('amount').value='';$('note').value='';$('date').value=today();$('ocrStat').textContent='';
-  $('formTitle').textContent='Шинэ гүйлгээ';$('saveBtn').textContent='Хадгалах';$('cancelBtn').classList.add('hide');
+  $('saveBtn').textContent='Хадгалах';$('cancelBtn').classList.add('hide');
 }
 function edit(id){
-  const t=db.tx.find(x=>x.id===id);editId=id;
+  const t=db.tx.find(x=>x.id===id);resetForm();editId=id;
   setType(t.type);$('amount').value=t.amount;$('cat').value=t.cat;$('date').value=t.date;$('note').value=t.note;
-  $('formTitle').textContent='Засах';$('saveBtn').textContent='Шинэчлэх';$('cancelBtn').classList.remove('hide');
-  document.querySelector('nav button[data-tab=home]').click();window.scrollTo({top:0,behavior:'smooth'});
+  $('saveBtn').textContent='Шинэчлэх';$('cancelBtn').classList.remove('hide');go('add');
 }
-function del(id){if(confirm('Устгах уу?')){db.tx=db.tx.filter(t=>t.id!==id);persist();resetForm();render()}}
-function addCat(ty){const n=prompt('Шинэ төрлийн нэр:');if(n&&n.trim()){db.cats[ty].push(n.trim());persist();fillCats();alert('Нэмэгдлээ')}}
+function del(id,ev){ev&&ev.stopPropagation();if(confirm('Устгах уу?')){db.tx=db.tx.filter(t=>t.id!==id);persist();render();toast('Устгагдлаа')}}
+function addCat(ty){const n=prompt('Шинэ төрлийн нэр:');if(n&&n.trim()){db.cats[ty].push(n.trim());persist();fillCats();toast('Нэмэгдлээ')}}
 
+/* ---- харагдац ---- */
+function txRow(t,withDel){return `<div class="row" onclick="edit(${t.id})">
+  <div class="ic" style="background:${t.type==='exp'?'#fee2e2':'#dcfce7'}">${ic(t.cat)}</div>
+  <div class="mid"><b>${t.cat}</b><small>${t.date.slice(5)}${t.note?' · '+t.note:''}</small></div>
+  <b class="${t.type}">${t.type==='exp'?'−':'+'}${fmt(t.amount)}</b>${withDel?`<button class="x" onclick="del(${t.id},event)">✕</button>`:''}</div>`}
+function sorted(tx){return [...tx].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id)}
+function chartHTML(){
+  const mons=[];for(let i=5;i>=0;i--){const d=new Date(cur);d.setMonth(d.getMonth()-i);mons.push(d)}
+  const data=mons.map(d=>{const t=monthTx(ym(d));return{l:(d.getMonth()+1)+'с',i:sum(t,'inc'),e:sum(t,'exp')}});
+  const mx=Math.max(1,...data.flatMap(x=>[x.i,x.e]));
+  return data.map(x=>`<div><div class="pair"><i style="height:${x.i/mx*100}%;background:var(--inc)"></i><i style="height:${x.e/mx*100}%;background:var(--exp)"></i></div>${x.l}</div>`).join('');
+}
 function render(){
   const key=ym(cur);
   $('mLabel').textContent=cur.getFullYear()+' оны '+(cur.getMonth()+1)+'-р сар';
-  const tx=monthTx(key);
-  const inc=sum(tx,'inc'),exp=sum(tx,'exp');
-  $('sInc').textContent=fmt(inc);$('sExp').textContent=fmt(exp);
-  $('sBal').textContent=fmt(inc-exp);$('sBal').className=inc-exp>=0?'inc':'exp';
-  $('list').innerHTML=tx.sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(t=>`
-    <div class="row"><div onclick="edit(${t.id})" style="flex:1"><b>${t.cat}</b><small>${t.date.slice(5)} · ${t.note||''}</small></div>
-    <div class="${t.type}" style="text-align:right"><b>${t.type==='exp'?'-':'+'}${fmt(t.amount)}</b>
-    <small><a href="#" onclick="del(${t.id});return false" style="color:var(--mut)">устгах</a></small></div></div>`).join('')||'<small style="color:var(--mut)">Гүйлгээ алга</small>';
-  report(tx,key);
+  const tx=monthTx(key),inc=sum(tx,'inc'),exp=sum(tx,'exp');
+  if(view==='home'){
+    $('hBal').textContent=fmt(inc-exp)+'₮';$('hInc').textContent=fmt(inc);$('hExp').textContent=fmt(exp);
+    const pd=new Date(cur);pd.setMonth(pd.getMonth()-1);const pe=sum(monthTx(ym(pd)),'exp');
+    $('hChip').textContent=!pe?'Өмнөх сард зарлага байхгүй':(exp<=pe?'▼ ':'▲ ')+Math.abs(Math.round((exp-pe)/pe*100))+'% өмнөх сараас '+(exp<=pe?'бага':'их')+' зарлагатай';
+    const m=Object.entries(byCat(tx)).sort((a,b)=>b[1]-a[1]);
+    if(!m.length)$('hDonut').innerHTML='<div class="empty">Энэ сард зарлага алга. "Зарлага нэмэх" дарж эхэлнэ үү.</div>';
+    else{
+      let acc=0;const seg=m.map(([c,v],i)=>{const a=acc/exp*100;acc+=v;return `${COL[i%COL.length]} ${a}% ${acc/exp*100}%`}).join(',');
+      $('hDonut').innerHTML=`<div class="donutw"><div class="donut" style="background:conic-gradient(${seg})"><span>Нийт<b>${fmt(exp)}</b></span></div>
+      <div class="leg">${m.slice(0,5).map(([c,v],i)=>`<div><i style="background:${COL[i%COL.length]}"></i>${c}<em>${Math.round(v/exp*100)}%</em></div>`).join('')}</div></div>`;
+    }
+    $('hChart').innerHTML=chartHTML();
+    $('hRecent').innerHTML=sorted(tx).slice(0,5).map(t=>txRow(t,false)).join('')||'<div class="empty">Гүйлгээ алга</div>';
+  }
+  if(view==='hist')$('hist').innerHTML=sorted(tx).map(t=>txRow(t,true)).join('')||'<div class="empty">Энэ сард гүйлгээ алга</div>';
+  if(view==='report')report(tx);
 }
-
-function byCat(tx){const m={};tx.filter(t=>t.type==='exp').forEach(t=>m[t.cat]=(m[t.cat]||0)+t.amount);return m}
-function report(tx,key){
+function report(tx){
   const m=byCat(tx),tot=Object.values(m).reduce((a,b)=>a+b,0);
   $('catRep').innerHTML=Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`
-    <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between"><span>${c}</span><b>${fmt(v)} <small style="color:var(--mut)">${Math.round(v/tot*100)}%</small></b></div>
-    <div class="bar"><i style="width:${v/tot*100}%"></i></div></div>`).join('')||'<small style="color:var(--mut)">Зарлага алга</small>';
-
+    <div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between"><span>${ic(c)} ${c}</span><b>${fmt(v)} <small style="color:var(--mut)">${Math.round(v/tot*100)}%</small></b></div>
+    <div class="bar"><i style="width:${v/tot*100}%"></i></div></div>`).join('')||'<div class="empty">Зарлага алга</div>';
   const pd=new Date(cur);pd.setMonth(pd.getMonth()-1);
   const ptx=monthTx(ym(pd)),pm=byCat(ptx);
   const cats=[...new Set([...Object.keys(m),...Object.keys(pm)])];
   const line=(name,a,b,good)=>{const d=a-b;const p=b?Math.round(d/b*100)+'%':'—';
     const cls=d===0?'':(d>0?(good?'down':'up'):(good?'up':'down'));
-    return `<div class="row"><div>${name}<small>өмнө: ${fmt(b)}</small></div><div style="text-align:right"><b>${fmt(a)}</b><small class="${cls}">${d>0?'▲':d<0?'▼':''} ${fmt(Math.abs(d))} (${p})</small></div></div>`};
-  $('cmp').innerHTML=line('Нийт зарлага',sum(tx,'exp'),sum(ptx,'exp'),false)+line('Нийт орлого',sum(tx,'inc'),sum(ptx,'inc'),true)+
-    cats.map(c=>line(c,m[c]||0,pm[c]||0,false)).join('');
-
-  const mons=[];for(let i=5;i>=0;i--){const d=new Date(cur);d.setMonth(d.getMonth()-i);mons.push(d)}
-  const data=mons.map(d=>{const t=monthTx(ym(d));return{l:(d.getMonth()+1)+'с',i:sum(t,'inc'),e:sum(t,'exp')}});
-  const mx=Math.max(1,...data.flatMap(x=>[x.i,x.e]));
-  $('chart').innerHTML=data.map(x=>`<div><div class="pair"><i style="height:${x.i/mx*100}%;background:var(--inc)"></i><i style="height:${x.e/mx*100}%;background:var(--exp)"></i></div>${x.l}</div>`).join('');
+    return `<div class="row"><div class="mid">${name}<small>өмнөх сар: ${fmt(b)}</small></div><div style="text-align:right"><b>${fmt(a)}</b><small class="${cls}" style="display:block">${d>0?'▲':d<0?'▼':''} ${fmt(Math.abs(d))} (${p})</small></div></div>`};
+  $('cmp').innerHTML=line('Нийт зарлага',sum(tx,'exp'),sum(ptx,'exp'),false)+line('Нийт орлого',sum(tx,'inc'),sum(ptx,'inc'),true)+cats.map(c=>line(ic(c)+' '+c,m[c]||0,pm[c]||0,false)).join('');
+  $('chart').innerHTML=chartHTML()+'';
 }
 
 /* ---------- Баримт OCR ---------- */
@@ -217,20 +287,33 @@ function parseNum(s){
 }
 function parseReceipt(text){
   const lines=text.split('\n').map(l=>l.trim()).filter(Boolean);
-  const numRe=/\d[\d\s,.']*\d|\d/g;
+  const numRe=/\d{1,3}(?:[,']\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?/g;
+  const bad=/ttd|ddtd|regist|dugaar|дугаар|nhat|нхат|\bvat\b|утас|zahial|shiree|too\s*:/i;
+  const nums=l=>(l.match(numRe)||[]).map(parseNum).filter(v=>v>0&&v<1e8);
+  // Эрэмбэ: нийт төлсөн > бүгд үнэ > нийт үнэ > бусад "нийт"
+  const pri=[/ni+t\s*tul|нийт\s*төлсөн|total\s*paid/i,/bugd\s*un|бүгд\s*үнэ/i,
+    /ni+t\s*un|нийт\s*үнэ|нийт\s*дүн|total|төлөх/i,/ni+t\b|нийт|дүн|sum|amount|tuls/i];
   let best=0;
-  const totalRe=/нийт|дүн|төлөх|төлсөн|total|sum|amount|ипт|ебаримт/i;
-  for(const l of lines){
-    if(totalRe.test(l)){(l.match(numRe)||[]).forEach(n=>{const v=parseNum(n);if(v>best&&v<1e8)best=v})}
+  for(const re of pri){
+    lines.forEach((l,i)=>{
+      if(best||!re.test(l)||bad.test(l))return;
+      let v=nums(l);if(!v.length&&lines[i+1]&&!bad.test(lines[i+1]))v=nums(lines[i+1]);
+      if(v.length)best=Math.max(...v);
+    });
+    if(best)break;
   }
-  if(!best){ // нийт гэсэн мөр олдохгүй бол хамгийн их дүн
-    for(const l of lines)(l.match(numRe)||[]).forEach(n=>{
-      const v=parseNum(n);if(v>best&&v<1e7&&!/^\d{8,}$/.test(n.replace(/\D/g,'')))best=v});
+  if(!best){ // fallback: цэгтэй дүнгүүдээс хамгийн их нь (ТТД, дугаар зэргийг хасна)
+    const all=[];lines.filter(l=>!bad.test(l)).forEach(l=>{
+      (l.match(/\d{1,3}(?:,\d{3})*\.\d{2}|\d{1,3}(?:,\d{3})+/g)||[]).forEach(n=>all.push(parseNum(n)))});
+    best=Math.max(0,...all.filter(v=>v<1e8));
   }
   let date='';
   const m=text.match(/(20\d{2})[-./](\d{1,2})[-./](\d{1,2})/);
   if(m)date=`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
-  const note=(lines.find(l=>/[A-Za-zА-Яа-яӨөҮү]{3,}/.test(l))||'').slice(0,40);
+  let note='';
+  const nm=text.match(/(?:borluulagch\w*\s*ner|борлуулагч\w*\s*нэр)\s*[:;.]?\s*([^\n]+)/i);
+  if(nm)note=nm[1].trim().slice(0,40);
+  else note=(lines.find(l=>/[A-Za-zА-Яа-яӨөҮү]{4,}/.test(l))||'').slice(0,40);
   let cat='';for(const [c,re] of Object.entries(kw))if(re.test(text)){cat=c;break}
   return{amount:best,date,note,cat};
 }
@@ -243,16 +326,16 @@ async function shrink(file){
 }
 $('file').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
-  const st=$('ocrStat');st.textContent='Уншиж байна… (эхний удаа хэл татахад хэдэн секунд хэрэгтэй)';
+  const st=$('ocrStat');st.textContent='Уншиж байна… (эхний удаа хэдэн секунд татна)';
   try{
     await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
     const canvas=await shrink(f);
-    const r=await Tesseract.recognize(canvas,'eng+mon',{logger:m=>{if(m.status==='recognizing text')st.textContent='Уншиж байна… '+Math.round(m.progress*100)+'%'}});
+    const r=await Tesseract.recognize(canvas,'eng',{logger:m=>{if(m.status==='recognizing text')st.textContent='Уншиж байна… '+Math.round(m.progress*100)+'%'}});
     const p=parseReceipt(r.data.text);
     if(p.amount)$('amount').value=p.amount;
     if(p.date)$('date').value=p.date;
     if(p.note)$('note').value=p.note;
-    if(p.cat&&db.cats.exp.includes(p.cat)){setType('exp');$('cat').value=p.cat}
+    if(p.cat&&type==='exp'&&db.cats.exp.includes(p.cat))$('cat').value=p.cat
     st.textContent=(p.amount?`Танигдсан дүн: ${fmt(p.amount)}₮. `:'Дүн танигдсангүй, гараар оруулна уу. ')+'Заавал шалгаад хадгална уу.\n\n— уншсан текст —\n'+r.data.text.slice(0,400);
   }catch(err){st.textContent='Алдаа: '+err.message}
   e.target.value='';
@@ -267,12 +350,13 @@ function exportCSV(){
 }
 $('imp').onchange=async e=>{
   try{const d=JSON.parse(await e.target.files[0].text());if(!d.tx||!d.cats)throw 0;
-    if(confirm('Одоогийн өгөгдлийг сольж сэргээх үү?')){db=d;persist();fillCats();render()}}
+    if(confirm('Одоогийн өгөгдлийг сольж сэргээх үү?')){db=d;persist();fillCats();render();toast('Сэргээгдлээ')}}
   catch{alert('Файл буруу байна')}
 };
 
+
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-$('date').value=today();fillCats();render();
+$('date').value=today();fillCats();go('home');
 </script>
 </body>
 </html>
